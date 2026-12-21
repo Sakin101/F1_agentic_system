@@ -48,4 +48,5 @@ if __name__ == "__main__":
         }
     ]
     message.append({"role": "user", "content": prompt})
+    
     run_agent_loop(config=config, message=message)

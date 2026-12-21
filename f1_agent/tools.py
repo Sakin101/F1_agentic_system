@@ -35,7 +35,6 @@ def run_tools(call):
 def get_tools():
     return [
         {
-                    
             "name": TOOL_FUNCTION["race_winner"]["name"] ,
             "description": TOOL_FUNCTION["race_winner"]["description"],
             "parameters": TOOL_FUNCTION["race_winner"]["parameters"]
