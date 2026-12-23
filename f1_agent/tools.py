@@ -1,4 +1,13 @@
 import json
+from dataclasses import dataclass
+from f1_agent.errors import F1DataError
+
+@dataclass
+class ToolResult:
+    text:str
+    is_error:bool
+
+
 def race_winner(year,race):
     return {"winner":"Max Verstappen","race":f"{year} {race}"}
 
@@ -17,21 +26,23 @@ TOOL_FUNCTION = {
                     }}
 }
 
-
-
-def run_tools(call):
-    argument=call["function"]["arguments"]
-    name=call["function"]["name"]
-    if TOOL_FUNCTION.get(name) is None:
-        return f"Unknown tool. Available:{list(TOOL_FUNCTION)}."
+def run_tools(call: dict) -> ToolResult:
+    name = call["function"]["name"]
+    arguments = call["function"]["arguments"]
+    tool = TOOL_FUNCTION.get(name)
+    if tool is None:
+        return ToolResult(f"Error: unknown tool {name!r}. Available: {list(TOOL_FUNCTION)}", True)
     try:
-        result=TOOL_FUNCTION[name]["function"](**argument)
-        return json.dumps(result) 
+        result = tool["function"](**arguments)
     except TypeError as e:
-        return f"Argument error {e} Supported parameters {argument}"
-
-
-
+        expected = list(tool["parameters"]["properties"])
+        return ToolResult(f"Error: bad arguments for {name}: {e}. Expected parameters: {expected}", True)
+    except F1DataError as e:
+        return ToolResult(f"Error: {e}", True)
+    # except ValueError as e:
+    #     return ToolResult(f"Error :{e}", True)
+    return ToolResult(json.dumps(result), False)
+1
 def get_tools():
     return [
         {

@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from f1_agent import jolpica
-from f1_agent.errors import AmbiguousRace, RaceNotFound, SessionNotHeld
+from f1_agent.errors import AmbiguousRace, RaceNotFound, SessionNotHeld,UnSupportedSession
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +35,7 @@ class DataLoader:
     def find_session(self, year: int, race: str | int, session: str) -> RaceInfo:
         """Resolve a race (name or round) and a session code to one RaceInfo."""
         if session not in SESSIONS:
-            raise ValueError(f"Unknown session {session!r}; expected one of {list(SESSIONS)}")
+            raise UnSupportedSession(f"Unknown session {session!r}; expected one of {list(SESSIONS)}")
         races = self._schedule(year)
         if isinstance(race, int):
             matches = [r for r in races if int(r["round"]) == race]

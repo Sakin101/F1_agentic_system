@@ -19,3 +19,5 @@ class DataUnavailable(F1DataError):
 
 class AmbiguousRace(F1DataError):
     """The race name matches several races; the model should ask or be more specific."""
+class UnSupportedSession(F1DataError):
+    pass

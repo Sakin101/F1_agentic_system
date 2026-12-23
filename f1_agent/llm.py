@@ -42,9 +42,9 @@ def get_model_response(config,message,tools):
         ) from e
 
     duration=time.perf_counter()-start_time
-    if resp.status_code!=200 or "error" in data:
-            raise RuntimeError(f"Ollama error: {data.get('error', resp.text)}")
     data = resp.json()
+    if resp.status_code!=200 or "error" in data:
+        raise RuntimeError(f"Ollama error: {data.get('error', resp.text)}")
     msg= data["message"]
     #breakpoint()
     return ModelReply(

@@ -17,8 +17,8 @@ class TraceStep:
     thinking:str | None
     tool_calls: list[ToolCallRecord]
     text_tool_call:bool
-    input_token:int
-    output_token: int
+    input_tokens:int
+    output_tokens: int
     duration_s: float
 
 @dataclass
@@ -38,4 +38,4 @@ class RunTrace:
 def append_trace(trace: RunTrace, path:Path):
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open("a",encoding="utf=8") as f:
-        f.write(json.dumps(asdict(trace),ensure_ascii=False)+"/n")
+        f.write(json.dumps(asdict(trace),ensure_ascii=False)+"\n")
