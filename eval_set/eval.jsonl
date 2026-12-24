@@ -1,0 +1,5 @@
+{"id": 1, "question": "What is DRS?", "ground_tool_calls": []}
+{"id": 2, "question": "Who won the 2024 Italian Grand Prix?", "ground_tool_calls": [{"name": "race_winner", "arguments": {"year": 2024, "race": "Italian Grand Prix"}}]}
+{"id": 3, "question": "Who won at Monza in 2023?", "ground_tool_calls": [{"name": "race_winner", "arguments": {"year": 2023, "race": "Monza"}}]}
+{"id": 4, "question": "Who won the 2021 Brazilian Grand Prix and the 2021 Abu Dhabi Grand Prix?", "ground_tool_calls": [{"name": "race_winner", "arguments": {"year": 2021, "race": "Brazilian Grand Prix"}}, {"name": "race_winner", "arguments": {"year": 2021, "race": "Abu Dhabi Grand Prix"}}]}
+{"id": 5, "question": "What does an undercut mean in F1 strategy?", "ground_tool_calls": []}
