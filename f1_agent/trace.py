@@ -8,7 +8,7 @@ class ToolCallRecord:
     name:str
     arguments:dict
     result:str
-    is_error:bool
+    error_type:str|None
 
 @dataclass
 class TraceStep:

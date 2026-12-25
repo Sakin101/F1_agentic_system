@@ -68,7 +68,7 @@ def run_agent_loop(config, question: str, question_id: str | None = None):
                     name=call["function"]["name"],
                     arguments=call["function"]["arguments"],
                     result="",
-                    is_error=True,
+                    error_type="harness_bug",
                 ))
                 trace.stop_reason = "error"
                 trace.error = traceback.format_exc()
@@ -78,7 +78,7 @@ def run_agent_loop(config, question: str, question_id: str | None = None):
                 name=call["function"]["name"],
                 arguments=call["function"]["arguments"],
                 result=result.text,
-                is_error=result.is_error
+                error_type=result.error_type
             ))
         
     trace.stop_reason="step_cap"
